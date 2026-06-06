@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우당탕탕! 기준에 따라 분류하기 대결</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Outfit, Jua (friendly Korean font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 배경 애니메이션용 데코레이션 요소들 -->
+    <div class="bg-bubble bg-bubble-1"></div>
+    <div class="bg-bubble bg-bubble-2"></div>
+    <div class="bg-bubble bg-bubble-3"></div>
+
+    <!-- 1. 로비 화면 (설정) -->
+    <div id="lobby-screen" class="screen active">
+        <div class="lobby-container glass">
+            <h1 class="game-title">🎒 우당탕탕! 분류하기 대결 🏆</h1>
+            <p class="game-subtitle">기준에 알맞게 오브젝트를 드래그해서 상자에 골인시키세요!</p>
+
+            <div class="setup-section">
+                <!-- 인원수 선택 -->
+                <div class="setup-group">
+                    <label class="setup-label">👥 대결 인원 선택</label>
+                    <div class="toggle-buttons" id="player-count-select">
+                        <button class="toggle-btn active" data-value="2">2명 대결 (좌/우)</button>
+                        <button class="toggle-btn" data-value="3">3명 대결 (3분할)</button>
+                    </div>
+                </div>
+
+                <!-- 제한 시간 선택 -->
+                <div class="setup-group">
+                    <label class="setup-label">⏱️ 제한 시간</label>
+                    <div class="toggle-buttons" id="game-time-select">
+                        <button class="toggle-btn" data-value="30">30초</button>
+                        <button class="toggle-btn active" data-value="60">60초</button>
+                        <button class="toggle-btn" data-value="90">90초</button>
+                        <button class="toggle-btn" data-value="120">120초</button>
+                    </div>
+                </div>
+
+                <!-- 배경음악 설정 -->
+                <div class="setup-group">
+                    <label class="setup-label">🎵 배경음악</label>
+                    <button id="lobby-audio-toggle" class="audio-toggle-btn">
+                        <span class="icon">🔊</span> <span class="text">음악 켜짐</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="start-game-btn" class="start-btn">🎮 게임 시작하기!</button>
+        </div>
+    </div>
+
+    <!-- 2. 게임 메인 화면 -->
+    <div id="game-screen" class="screen">
+        <!-- 상단 공유 헤더 (타이머 & 오디오 제어 등) -->
+        <div class="shared-hud glass">
+            <div class="timer-container">
+                <span class="hud-label">⏰ 남은 시간</span>
+                <span id="global-timer" class="hud-value">60</span>
+            </div>
+            <div class="hud-controls">
+                <button id="game-audio-toggle" class="hud-btn audio-toggle-btn">
+                    <span class="icon">🔊</span>
+                </button>
+                <button id="lobby-back-btn" class="hud-btn danger">🏠 로비로</button>
+            </div>
+        </div>
+
+        <!-- 분할 대결 영역 (js로 플레이어 수에 따라 내부 배치) -->
+        <div id="battle-arena" class="battle-arena">
+            <!-- JavaScript가 플레이어 영역을 생성합니다 -->
+        </div>
+    </div>
+
+    <!-- 3. 결과 화면 -->
+    <div id="results-screen" class="screen">
+        <div class="results-container glass">
+            <h1 class="results-title">🔔 경기 종료! 🔔</h1>
+            
+            <div id="winner-announcement" class="winner-box">
+                <!-- "1등: 1번 플레이어!" 등의 선언이 들어감 -->
+            </div>
+
+            <!-- 플레이어별 점수판 리스트 -->
+            <div id="leaderboard" class="leaderboard-grid">
+                <!-- 플레이어별 최종 점수 카드 -->
+            </div>
+
+            <button id="restart-game-btn" class="restart-btn">🔄 다시 대결하기</button>
+        </div>
+        <!-- 폭죽 파티클을 띄울 캔버스 -->
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
